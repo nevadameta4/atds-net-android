@@ -136,38 +136,6 @@ public class PcView extends Activity implements AdapterFragmentCallbacks {
         // Set the correct layout for the PC grid
         pcGridAdapter.updateLayoutWithPreferences(this, PreferenceConfiguration.readPreferences(this));
 
-        // Setup the list view
-        ImageButton settingsButton = findViewById(R.id.settingsButton);
-        ImageButton addComputerButton = findViewById(R.id.manuallyAddPc);
-        ImageButton helpButton = findViewById(R.id.helpButton);
-
-        settingsButton.setOnClickListener(new OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(PcView.this, StreamSettings.class));
-            }
-        });
-        addComputerButton.setOnClickListener(new OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent i = new Intent(PcView.this, AddComputerManually.class);
-                startActivity(i);
-            }
-        });
-        helpButton.setOnClickListener(new OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                HelpLauncher.launchSetupGuide(PcView.this);
-            }
-        });
-
-        // Amazon review didn't like the help button because the wiki was not entirely
-        // navigable via the Fire TV remote (though the relevant parts were). Let's hide
-        // it on Fire TV.
-        if (getPackageManager().hasSystemFeature("amazon.hardware.fire_tv")) {
-            helpButton.setVisibility(View.GONE);
-        }
-
         getFragmentManager().beginTransaction()
             .replace(R.id.pcFragmentContainer, new AdapterFragment())
             .commitAllowingStateLoss();
@@ -180,6 +148,19 @@ public class PcView extends Activity implements AdapterFragmentCallbacks {
             noPcFoundLayout.setVisibility(View.INVISIBLE);
         }
         pcGridAdapter.notifyDataSetChanged();
+
+        findViewById(R.id.navHome).setOnClickListener(v ->
+                Toast.makeText(this, "Beranda", Toast.LENGTH_SHORT).show());
+
+        findViewById(R.id.navTopUp).setOnClickListener(v ->
+                Toast.makeText(this, "Top Up akan segera tersedia", Toast.LENGTH_SHORT).show());
+
+        findViewById(R.id.navHistory).setOnClickListener(v ->
+                Toast.makeText(this, "Riwayat transaksi", Toast.LENGTH_SHORT).show());
+
+        findViewById(R.id.navProfile).setOnClickListener(v ->
+                Toast.makeText(this, "Profil", Toast.LENGTH_SHORT).show());
+
     }
 
     @Override
